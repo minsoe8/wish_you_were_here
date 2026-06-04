@@ -10,14 +10,15 @@ import androidx.recyclerview.widget.RecyclerView
 
 class LocationAdapter(
     private val locations: List<Location>,
-    private val onClick: (Location) -> Unit
+    private val onClick: (Location, Int) -> Unit
 ) : RecyclerView.Adapter<LocationAdapter.LocationViewHolder>() {
 
     class LocationViewHolder(view: View) : RecyclerView.ViewHolder(view) {
 
         val image: ImageView = view.findViewById(R.id.itemImage)
         val title: TextView = view.findViewById(R.id.itemTitle)
-        val rating: RatingBar = view.findViewById(R.id.itemRating)
+        //val rating: RatingBar = view.findViewById(R.id.itemRating)
+        val ratingText: TextView = view.findViewById(R.id.ratingText)
     }
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): LocationViewHolder {
@@ -34,10 +35,11 @@ class LocationAdapter(
 
         holder.image.setImageResource(location.imageRes)
         holder.title.text = location.name
-        holder.rating.rating = location.rating
+        //holder.rating.rating = location.rating
+        holder.ratingText.text = location.rating.toInt().toString()
 
         holder.itemView.setOnClickListener {
-            onClick(location)
+            onClick(location, position)
         }
     }
 
