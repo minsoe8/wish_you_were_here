@@ -1,17 +1,35 @@
 package com.example.pass2a
 
+import org.junit.Assert.assertEquals
 import org.junit.Test
 
-import org.junit.Assert.*
-
-/**
- * Example local unit test, which will execute on the development machine (host).
- *
- * See [testing documentation](http://d.android.com/tools/testing).
- */
 class ExampleUnitTest {
+
     @Test
-    fun addition_isCorrect() {
-        assertEquals(4, 2 + 2)
+    fun locationNameTest() {
+
+        val location = Location(
+            "Bridge",
+            "Sydney, Australia",
+            "10/01/2025",
+            5f,
+            1
+        )
+
+        assertEquals("Bridge", location.name)
+    }
+
+    @Test
+    fun ratingTest() {
+
+        val location = Location(
+            "Bridge",
+            "Sydney, Australia",
+            "10/01/2025",
+            5f,
+            1
+        )
+
+        assertEquals(5f, location.rating)
     }
 }
